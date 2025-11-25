@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Simple To-Do App</title>
+<style>
+    body { font-family: sans-serif; max-width: 350px; margin: 40px auto; }
+    input { width: 70%; padding: 6px; }
+    button { padding: 6px 10px; cursor: pointer; }
+    li { margin: 8px 0; background:#eee; padding:6px; border-radius:5px; display:flex; justify-content:space-between; }
+    li:hover { background:#ddd; }
+    .small { margin-left: 5px; }
+</style>
+</head>
+
+<body>
+<h2>To-Do List</h2>
+
+<input id="taskInput" placeholder="Task...">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function save(){ localStorage.setItem("tasks", JSON.stringify(tasks)); }
+
+function render(){
+    list.innerHTML = "";
+    tasks.forEach((t,i)=>{
+        list.innerHTML += `<li>
+            ${t}
+            <span>
+                <button class="small" onclick="editTask(${i})">Edit</button>
+                <button class="small" onclick="delTask(${i})">X</button>
+            </span>
+        </li>`;
+    });
+}
+
+function addTask(){
+    let t = taskInput.value.trim();
+    if(!t) return;
+    tasks.push(t);
+    save(); render();
+    taskInput.value = "";
+}
+
+function editTask(i){
+    let newT = prompt("Edit task:", tasks[i]);
+    if(newT && newT.trim()){
+        tasks[i] = newT.trim();
+        save(); render();
+    }
+}
+function delTask(i){
+    tasks.splice(i,1);
+    save(); render();
+}
+
+render();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html >
+<head>
+<title>Simple Weather Info Card</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #e9e9e9;
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+    }
+
+    .card {
+        width: 250px;
+        padding: 20px;
+        border-radius: 15px;
+        color: white;
+        text-align: center;
+        transition: background 0.5s;
+    }
+
+    h2 {
+        margin: 5px 0;
+        font-size: 22px;
+    }
+
+    .temp {
+        font-size: 40px;
+        font-weight: bold;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+</style>
+</head>
+<body>
+
+<div id="weatherCard" class="card">
+    <h2 id="location">City</h2>
+    <div class="temp" id="temperature">--°C</div>
+    <p id="condition">Condition</p>
+    <button onclick="refreshWeather()">Refresh</button>
+</div>
+
+<script>
+    const staticData = [
+        { location: "Bangalore", temp: 26, condition: "Sunny", color: "orange" },
+        { location: "Mysore", temp: 18, condition: "Cloudy", color: "pink" },
+        { location: "Hassan", temp: 22, condition: "sunny", color: "gray" },
+        { location: "Sakleshpur", temp: 35, condition: "Cloudy", color: "red" }
+    ];
+
+    function refreshWeather() {
+        const random = staticData[Math.floor(Math.random() * staticData.length)];
+
+        document.getElementById("location").innerText = random.location;
+        document.getElementById("temperature").innerText = random.temp + "°C";
+        document.getElementById("condition").innerText = random.condition;
+
+        document.getElementById("weatherCard").style.background = random.color;
+    }
+
+
+    refreshWeather();
+</script>
+
+</body>
+</html>
